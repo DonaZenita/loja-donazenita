@@ -79,9 +79,39 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#F4F6F8;col
         <div><label for="prodPrice" class="block text-xs font-bold text-slate-700 mb-1">Preço Atual (R$)</label><input type="number" step="0.01" min="0" id="prodPrice" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm"></div>
         <div><label for="prodOldPrice" class="block text-xs font-bold text-slate-700 mb-1">Preço Antigo</label><input type="number" step="0.01" min="0" id="prodOldPrice" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm"></div>
         <div><label for="prodStore" class="block text-xs font-bold text-slate-700 mb-1">Loja *</label><select id="prodStore" required class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm font-semibold bg-white"><option value="Mercado Livre">Mercado Livre</option><option value="Shopee">Shopee</option><option value="Amazon">Amazon</option></select></div>
-        <div><label for="prodDepartment" class="block text-xs font-bold text-slate-700 mb-1">Departamento *</label><select id="prodDepartment" required class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm font-semibold bg-white"><option value="Artigos de Festa">Artigos de Festa</option><option value="Decoracao">Decoração</option><option value="Utilidades">Casa & Utilidades</option><option value="Eletronicos">Eletrônicos</option><option value="Moda e Calcados">Moda</option><option value="Brinquedos e Jogos">Brinquedos</option><option value="Pet Shop">Pet Shop</option><option value="Bebe e Maternidade">Bebê</option></select></div>
+        <div><label for="prodDepartment" class="block text-xs font-bold text-slate-700 mb-1">Departamento *</label><select id="prodDepartment" required class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+            <option value="Eletrônicos">Eletrônicos</option>
+            <option value="Moda">Moda</option>
+            <option value="Casa & Conforto">Casa & Conforto</option>
+            <option value="Esportes">Esportes</option>
+            <option value="Beleza & Cuidados">Beleza & Cuidados</option>
+            <option value="Ferramentas">Ferramentas</option>
+            <option value="Brinquedos">Brinquedos</option>
+            <option value="Games">Games</option>
+            <option value="Pet Shop">Pet Shop</option>
+            <option value="Automotivo">Automotivo</option>
+            <option value="Celulares">Celulares</option>
+            <option value="Informática">Informática</option>
+            <option value="Eletrodomésticos">Eletrodomésticos</option>
+            <option value="Bebê & Maternidade">Bebê & Maternidade</option>
+            <option value="Festas & Decoração">Festas & Decoração</option>
+            <option value="Papelaria & Livros">Papelaria & Livros</option>
+            <optgroup label="Categorias antigas (produtos já cadastrados)">
+              <option value="Artigos de Festa">Artigos de Festa</option>
+              <option value="Decoracao">Decoração (antiga)</option>
+              <option value="Utilidades">Casa & Utilidades (antiga)</option>
+              <option value="Eletronicos">Eletrônicos (antiga)</option>
+              <option value="Moda e Calcados">Moda (antiga)</option>
+              <option value="Brinquedos e Jogos">Brinquedos (antiga)</option>
+              <option value="Bebe e Maternidade">Bebê (antiga)</option>
+            </optgroup>
+          </select></div>
         <div class="md:col-span-2"><label for="prodImage" class="block text-xs font-bold text-slate-700 mb-1">Foto (URL) *</label><input type="text" id="prodImage" required class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm"></div>
-        <div><label for="prodAffiliateUrl" class="block text-xs font-bold text-slate-700 mb-1">Link Afiliado *</label><input type="url" id="prodAffiliateUrl" required class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm"></div>
+        <div>
+          <label for="prodAffiliateUrl" class="block text-xs font-bold text-slate-700 mb-1">Link de afiliado deste produto *</label>
+          <input type="url" id="prodAffiliateUrl" required placeholder="Cole o link do produto ou link de afiliado da loja escolhida" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm">
+          <p class="mt-1 text-[10px] leading-relaxed text-slate-500">Use o link de afiliado específico deste anúncio. O link curto meli.la também funciona, mas cada produto precisa do seu próprio link. Não reutilize o mesmo link em todos os produtos.</p>
+        </div>
         <div><label for="prodCarouselLink" class="block text-xs font-bold text-slate-700 mb-1">Link Carrossel</label><input type="url" id="prodCarouselLink" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm"></div>
         <div class="flex flex-col justify-center gap-2 mt-2">
           <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer"><input type="checkbox" id="prodCarouselHighlight" checked class="w-4 h-4 accent-[#00B29A]"><span>Destaque Carrossel</span></label>
@@ -92,6 +122,34 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#F4F6F8;col
           <button type="button" id="clearProductFormBtn" class="h-11 px-3.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer">Limpar</button>
         </div>
       </form>
+    </section>
+
+    <!-- LEITOR OFICIAL DO MERCADO LIVRE -->
+    <section id="mlReaderPanel" class="bg-white rounded-2xl border border-amber-200 shadow-sm p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div><h2 class="text-base font-extrabold text-[#062A54]"><i class="fa-solid fa-magnifying-glass mr-2 text-amber-500"></i>Leitor de produtos — Mercado Livre</h2>
+        <p class="text-xs text-slate-500 mt-1">Consulta pela API do Mercado Livre. Revise os dados e informe seu link de afiliado antes de importar.</p></div>
+        <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full">Consulta oficial</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2">
+        <input id="mlReaderQuery" class="md:col-span-7 h-11 px-3 rounded-xl border border-slate-300 text-sm" placeholder="Digite um produto ou cole o link de uma categoria">
+        <select id="mlReaderCategory" class="md:col-span-3 h-11 px-3 rounded-xl border border-slate-300 bg-white text-sm"><option value="">Todas as categorias</option></select>
+        <button type="button" id="mlReaderSearchBtn" class="md:col-span-2 h-11 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-extrabold text-xs"><i class="fa-solid fa-search mr-1"></i>Buscar</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <label class="font-bold text-slate-600">Departamento para importar:</label>
+        <select id="mlReaderDepartment" class="h-9 px-2 rounded-lg border border-slate-300 bg-white text-xs">
+          <option>Eletrônicos</option><option>Moda</option><option>Casa & Conforto</option><option>Esportes</option><option>Beleza & Cuidados</option><option>Ferramentas</option><option>Brinquedos</option><option>Games</option><option>Pet Shop</option><option>Automotivo</option><option>Celulares</option><option>Informática</option><option>Eletrodomésticos</option><option>Bebê & Maternidade</option><option>Festas & Decoração</option><option>Papelaria & Livros</option>
+        </select>
+        <span id="mlReaderCount" class="text-slate-500">Nenhuma busca realizada.</span>
+      </div>
+      <div id="mlReaderStatus" class="hidden rounded-xl px-3 py-2 text-xs font-semibold"></div>
+      <div id="mlReaderResults" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+        <p class="text-[10px] text-slate-500 max-w-2xl">A API fornece os dados públicos disponíveis. O link de afiliado não é criado pela API: cole o seu link individual em cada produto. Nada será publicado sem sua ação.</p>
+        <button type="button" id="mlReaderImportBtn" class="h-10 px-4 rounded-xl bg-[#00B29A] hover:bg-[#009682] text-white font-extrabold text-xs" disabled><i class="fa-solid fa-cloud-arrow-up mr-1"></i>Importar selecionados</button>
+      </div>
+      <div class="flex justify-end"><button type="button" id="mlReaderMoreBtn" class="hidden px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Carregar mais produtos</button></div>
     </section>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
@@ -377,6 +435,88 @@ function renderProductsList() {
     </div>`).join('');
   list.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => editProduct(b.dataset.edit)));
   list.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => deleteProduct(b.dataset.del)));
+}
+
+// ============ LEITOR OFICIAL MERCADO LIVRE ============
+let mlReaderOffset = 0;
+let mlReaderQueryValue = '';
+let mlReaderCategoryValue = '';
+let mlReaderItems = [];
+async function initMlReaderCategories(){
+  const el=$('mlReaderCategory'); if(!el) return;
+  try{
+    const response=await fetch('/api/ml-categories',{headers:{'Accept':'application/json'}});
+    if(!response.ok) throw new Error('categories unavailable');
+    const data=await response.json();
+    (data.categories||[]).forEach(cat=>{const o=document.createElement('option');o.value=cat.id;o.textContent=cat.name;el.appendChild(o);});
+  }catch(e){ /* A busca por texto continua disponível mesmo se a lista falhar. */ }
+}
+function mlReaderMessage(msg,kind='info'){
+  const el=$('mlReaderStatus'); if(!el)return; el.textContent=msg; el.classList.remove('hidden');
+  el.className='rounded-xl px-3 py-2 text-xs font-semibold '+(kind==='error'?'bg-rose-50 text-rose-700 border border-rose-200':kind==='ok'?'bg-emerald-50 text-emerald-700 border border-emerald-200':'bg-sky-50 text-sky-700 border border-sky-200');
+}
+function mlParseInput(raw){
+  let query=String(raw||'').trim(), category='';
+  if(/^https?:\/\//i.test(query)){
+    try{const u=new URL(query); category=u.searchParams.get('category')||''; if(!category){const m=(u.pathname+' '+u.search).match(/MLB\d{4,}/i); if(m)category=m[0].toUpperCase();} query=u.searchParams.get('q')||u.searchParams.get('as_word')||'';}
+    catch(e){throw new Error('O link informado não é válido.');}
+  }
+  return {query,category};
+}
+function renderMlReader(){
+  const host=$('mlReaderResults'); if(!host)return;
+  $('mlReaderCount').textContent=`${mlReaderItems.length} produto(s) encontrados`;
+  host.innerHTML=mlReaderItems.map((p,i)=>`<article class="border border-slate-200 rounded-xl p-3 flex flex-col gap-2" data-ml-card="${i}">
+    <div class="flex gap-3"><img src="${esc(p.thumbnail||'')}" alt="" class="w-20 h-20 object-contain bg-white rounded-lg border shrink-0" onerror="this.style.visibility='hidden'">
+      <div class="min-w-0 flex-1"><label class="flex gap-2 items-start text-xs font-bold text-slate-800"><input type="checkbox" class="ml-reader-check mt-0.5" data-index="${i}" checked><span>${esc(p.title)}</span></label>
+      <div class="text-sm font-extrabold text-emerald-700 mt-1">${fmtBRL(p.price)}</div><div class="text-[10px] text-slate-500">${p.original_price&&p.original_price>p.price?'Preço anterior: '+fmtBRL(p.original_price):'Preço consultado'}${p.id?' • '+esc(p.id):''}</div>
+      <a href="${esc(p.permalink||'#')}" target="_blank" rel="noopener" class="text-[10px] text-blue-600 underline">Ver anúncio original</a></div></div>
+      <input type="url" class="ml-reader-affiliate w-full h-9 px-2 rounded-lg border border-slate-300 text-xs" data-index="${i}" placeholder="Cole aqui o link de afiliado deste produto">
+    </article>`).join('');
+  $('mlReaderImportBtn').disabled=!mlReaderItems.length;
+  $('mlReaderMoreBtn').classList.toggle('hidden',!mlReaderItems.length||mlReaderItems.length%50!==0);
+}
+async function searchMlProducts(loadMore=false){
+  const btn=$('mlReaderSearchBtn'); if(!loadMore){mlReaderItems=[];mlReaderOffset=0;}
+  const raw=$('mlReaderQuery').value.trim();
+  if(!raw){mlReaderMessage('Digite um termo de busca ou cole o link de uma categoria.','error');return;}
+  try{
+    if(!loadMore){const parsed=mlParseInput(raw);mlReaderQueryValue=parsed.query;mlReaderCategoryValue=$('mlReaderCategory').value||parsed.category;}
+    if(!mlReaderQueryValue&&!mlReaderCategoryValue)throw new Error('Não consegui identificar a categoria no link. Selecione uma categoria ou digite o nome do produto.');
+    btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-1"></i>Buscando'; $('mlReaderMoreBtn').disabled=true;
+    mlReaderMessage('Consultando a API oficial do Mercado Livre...');
+    const params=new URLSearchParams({offset:String(mlReaderOffset),limit:'50'});
+    if(mlReaderQueryValue)params.set('q',mlReaderQueryValue);if(mlReaderCategoryValue)params.set('category',mlReaderCategoryValue);
+    const response=await fetch('/api/ml-search?'+params.toString(),{headers:{'Accept':'application/json'}});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||`Falha na consulta (${response.status}).`);
+    const results=Array.isArray(data.results)?data.results:[];
+    mlReaderItems=loadMore?mlReaderItems.concat(results):results;mlReaderOffset=Number(data.paging?.offset||mlReaderOffset)+results.length;
+    renderMlReader();
+    mlReaderMessage(results.length?`${results.length} produto(s) carregados. Confira e informe os links de afiliado.`:'Nenhum produto encontrado. Tente outro termo ou categoria.',results.length?'ok':'info');
+    $('mlReaderMoreBtn').classList.toggle('hidden',!data.paging||mlReaderOffset>=Number(data.paging.total||0));
+  }catch(err){mlReaderMessage(err.message||'Não foi possível consultar o Mercado Livre.','error');}
+  finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-search mr-1"></i>Buscar';$('mlReaderMoreBtn').disabled=false;}
+}
+async function importMlReaderProducts(){
+  const cards=[...$('mlReaderResults').querySelectorAll('[data-ml-card]')];
+  const chosen=cards.filter(card=>card.querySelector('.ml-reader-check')?.checked);
+  if(!chosen.length){mlReaderMessage('Selecione pelo menos um produto.','error');return;}
+  let imported=0,failed=0;
+  $('mlReaderImportBtn').disabled=true;
+  for(const card of chosen){
+    const i=Number(card.dataset.mlCard),p=mlReaderItems[i];
+    const affiliate=card.querySelector('.ml-reader-affiliate')?.value.trim()||'';
+    let u;try{u=new URL(affiliate);}catch(e){failed++;continue;}
+    if(u.protocol!=='https:'){failed++;continue;}
+    const product={id:`ml_${String(p.id||Date.now())}_${Math.random().toString(36).slice(2,7)}`,title:p.title,price:Number(p.price)||0,oldPrice:Number(p.original_price)>Number(p.price)?Number(p.original_price):null,discount:Number(p.original_price)>Number(p.price)?Math.round((1-Number(p.price)/Number(p.original_price))*100):0,store:'Mercado Livre',department:$('mlReaderDepartment').value,image:p.thumbnail||p.pictures?.[0]?.url||'',affiliateUrl:u.href,carouselLink:'',carouselHighlight:true,flashDeal:false,mercadoLivreItemId:p.id,sourcePermalink:p.permalink,createdAtMs:Date.now(),updatedAtMs:Date.now()};
+    if(!product.image||!product.title){failed++;continue;}
+    const ok=await saveProductCloud(product);
+    if(ok){state.products.unshift(product);imported++;}else failed++;
+  }
+  saveLocalProducts();renderProductsList();updateStats();
+  mlReaderMessage(`${imported} produto(s) importado(s) para o Firebase.${failed?` ${failed} não importado(s): confira o link de afiliado e a conexão.`:''}`,imported?'ok':'error');
+  $('mlReaderImportBtn').disabled=false;
 }
 
 function editProduct(id) {
@@ -711,16 +851,39 @@ document.addEventListener('DOMContentLoaded', () => {
     showLogin();
   });
 
+  initMlReaderCategories();
+  $('mlReaderSearchBtn')?.addEventListener('click',()=>searchMlProducts(false));
+  $('mlReaderQuery')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchMlProducts(false);}});
+  $('mlReaderMoreBtn')?.addEventListener('click',()=>searchMlProducts(true));
+  $('mlReaderImportBtn')?.addEventListener('click',importMlReaderProducts);
+
   $('productForm')?.addEventListener('submit', async e => {
     e.preventDefault();
     const id = $('editingProductId').value || `p_${Date.now()}_${Math.random().toString(36).slice(2,7)}`;
     const price = parseFloat($('prodPrice').value||'0')||0;
     const oldPrice = parseFloat($('prodOldPrice').value||'0')||0;
     const discount = oldPrice>price&&oldPrice>0 ? Math.round(((oldPrice-price)/oldPrice)*100) : 0;
+    const affiliateUrl = $('prodAffiliateUrl').value.trim();
+    let affiliateDestination;
+    try { affiliateDestination = new URL(affiliateUrl); } catch(err) {
+      showToast('Informe o link de afiliado completo deste produto.');
+      $('prodAffiliateUrl').focus();
+      return;
+    }
+    if (affiliateDestination.protocol !== 'https:') {
+      showToast('Por segurança, use um link de afiliado iniciado por https://');
+      $('prodAffiliateUrl').focus();
+      return;
+    }
+    // Amazon Associates: adiciona a tag apenas em URLs Amazon completas. Links curtos
+    // de afiliado (amzn.to) devem ser colados exatamente como foram gerados no painel.
+    if ($('prodStore').value === 'Amazon' && /(^|\.)amazon\.com(\.br)?$/i.test(affiliateDestination.hostname)) {
+      if (!affiliateDestination.searchParams.get('tag')) affiliateDestination.searchParams.set('tag', 'donazenita01-20');
+    }
     const product = {
       id, title:$('prodTitle').value.trim(), price, oldPrice:oldPrice||null, discount,
       store:$('prodStore').value, department:$('prodDepartment').value,
-      image:$('prodImage').value.trim(), affiliateUrl:$('prodAffiliateUrl').value.trim(),
+      image:$('prodImage').value.trim(), affiliateUrl:affiliateDestination.href,
       carouselLink:$('prodCarouselLink').value.trim(),
       carouselHighlight:$('prodCarouselHighlight').checked, flashDeal:$('prodFlashDeal').checked,
       createdAtMs: Date.now(), updatedAtMs: Date.now()
